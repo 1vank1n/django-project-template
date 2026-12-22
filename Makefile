@@ -1,6 +1,6 @@
 deps:
 	uv sync
-	npm install -g pnpm@10
+	npm install -g "$$(node -p 'require("./package.json").packageManager')"
 	pnpm install
 
 lint:

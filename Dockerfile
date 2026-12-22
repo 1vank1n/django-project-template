@@ -2,15 +2,14 @@
 FROM node:26-alpine AS frontend_builder
 WORKDIR /app
 
-RUN npm install -g pnpm@10
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml vite.config.js ./
-RUN pnpm install --frozen-lockfile
+RUN npm install -g "$(node -p 'require("./package.json").packageManager')" && pnpm install --frozen-lockfile
 
 COPY ./frontend ./frontend
 RUN pnpm build
 
 # 2. Backend
-FROM python:3.13-slim
+FROM python:3.15-slim
 WORKDIR /app
 
 ARG APP_VERSION
