@@ -9,6 +9,11 @@ on:
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.13", "3.15"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
     steps:
       - uses: actions/checkout@v7
 
@@ -18,10 +23,10 @@ jobs:
           enable-cache: true
 
       - name: Install Python
-        run: uv python install
+        run: uv python install "$UV_PYTHON"
 
       - name: Install Python deps
-        run: uv sync
+        run: uv sync --locked
 
       - name: Set up Node
         uses: actions/setup-node@v7
